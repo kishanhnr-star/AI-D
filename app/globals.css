@@ -1,0 +1,145 @@
+:root {
+  --font-body: "Public Sans", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --bg: #f6f1e8;
+  --panel: rgba(255, 252, 245, 0.78);
+  --ink: #1f2a24;
+  --muted: #617063;
+  --line: rgba(31, 42, 36, 0.12);
+  --accent: #ba5d2a;
+  --accent-soft: rgba(186, 93, 42, 0.12);
+  --shadow: 0 24px 60px rgba(53, 45, 30, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-body);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(186, 93, 42, 0.18), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(66, 108, 87, 0.16), transparent 28%),
+    linear-gradient(180deg, #f8f2ea 0%, var(--bg) 100%);
+}
+
+a {
+  color: inherit;
+}
+
+.page-shell {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 64px 0 80px;
+}
+
+.hero-panel,
+.next-panel,
+.structure-card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.hero-panel,
+.next-panel {
+  border-radius: 28px;
+  padding: 32px;
+}
+
+.eyebrow,
+.card-path {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero-panel h1,
+.next-panel h2,
+.structure-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.hero-panel h1 {
+  max-width: 12ch;
+  font-size: clamp(2.8rem, 7vw, 5.6rem);
+  line-height: 0.95;
+}
+
+.hero-copy,
+.structure-card p,
+.next-list li {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.hero-copy {
+  max-width: 62ch;
+  margin: 20px 0 0;
+}
+
+.structure-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 24px 0;
+}
+
+.structure-card {
+  border-radius: 22px;
+  padding: 24px;
+}
+
+.structure-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.structure-card p {
+  margin: 0;
+}
+
+.next-panel {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: start;
+}
+
+.next-list {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.next-list li + li {
+  margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+  .structure-grid,
+  .next-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .page-shell {
+    padding-top: 40px;
+  }
+
+  .hero-panel,
+  .next-panel {
+    padding: 24px;
+  }
+}
